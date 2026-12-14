@@ -1,0 +1,27 @@
+/agent-readiness
+*.test
+.DS_Store
+/node_modules/
+
+# Credentials and local tooling
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.ssh/
+.codex/
+.agents/
+credentials.json
+credentials-*.json
+
+# Local scan/customer evidence and machine-specific working notes
+*.log
+/docs/ui/
+/docs/provenance/
+/docs/V1-*.md
+/design-qa.md
+/testdata/bvd.cjs
+/testdata/provenance-capture.cjs

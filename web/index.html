@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free, local website checker from BVD AI Core. Inspect crawler rules, sitemaps, JSON-LD and llms.txt.">
+  <title>BVD Agent Readiness · BVD AI Core</title>
+  <link rel="icon" href="/mark.svg">
+  <script src="/app.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-robots" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3H9m-7 9v4m20-4v4M9 12v2m6-2v2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
+    <symbol id="i-json" viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4q0 3-3 3 3 0 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4q0 3 3 3-3 0-3 3v4a2 2 0 0 1-2 2h-2"/></symbol>
+    <symbol id="i-llms" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <!-- Tabler Icons, MIT. See docs/UI-NOTICES.md -->
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="BVD AI CORE home"><img src="/mark.svg" width="38" height="38" alt=""><span>BVD AI <strong>CORE</strong></span></a>
+      <nav aria-label="Information">
+        <button id="help"><svg><use href="#i-book"/></svg>How it works</button>
+        <a href="/LICENSE" target="_blank" rel="noopener"><svg><use href="#i-code"/></svg>MIT license</a>
+        <button id="theme" type="button" role="switch" aria-label="Dark theme" aria-checked="false">
+          <svg aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <div class="eyebrow">Agent Readiness <span>V1</span></div>
+        <h1 id="headline">Can <em>AI agents</em><br>read your website?</h1>
+        <p class="lead">See what agents can learn about your business and get two draft files to make your offering clearer.</p>
+        <form id="checker" autocomplete="off">
+          <div class="entry">
+            <svg><use href="#i-globe"/></svg>
+            <input id="url" aria-label="Public website URL" placeholder="https://example.com" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="2048" required>
+            <button type="submit" class="primary" id="submit"><span>Check website</span><svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="under">
+            <button type="button" class="link" id="demo"><svg><use href="#i-play"/></svg>Try a demo</button>
+            <span>Free &amp; open source <b>·</b> No sign-up</span>
+          </div>
+          <p id="error" role="alert" hidden></p>
+          <div id="progress" role="status" hidden><span class="spinner"></span>Reading public files and checking the page…</div>
+        </form>
+        <noscript>Enable JavaScript locally to run the checker.</noscript>
+      </div>
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 580 470"><use href="/diagram.svg#layers"/></svg></div>
+    </section>
+    <section class="scope" aria-labelledby="checks">
+      <h2 id="checks">What we check</h2>
+      <div class="grid">
+        <article><div class="icon"><svg><use href="#i-robots"/></svg></div><h3>Crawler access</h3><p>Which robots.txt rules apply to agents on this page.</p></article>
+        <article><div class="icon"><svg><use href="#i-map"/></svg></div><h3>Sitemaps</h3><p>Where your site lists its pages and whether the XML parses.</p></article>
+        <article><div class="icon"><svg><use href="#i-json"/></svg></div><h3>Structured data</h3><p>Whether software can read the labels in your page code (JSON-LD).</p></article>
+        <article><div class="icon"><svg><use href="#i-llms"/></svg></div><h3>llms.txt</h3><p>Whether your site provides an optional guide for AI agents.</p></article>
+      </div>
+    </section>
+    <section id="results" aria-labelledby="domain" hidden>
+      <div class="reporthead">
+        <div><p id="mode" class="eyebrow"></p><h2 tabindex="-1" id="domain"></h2></div>
+        <button class="link" id="reset">New check <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <p class="note" id="demoNotice" hidden></p>
+      <div class="steps" role="group" aria-label="Check steps">
+        <button aria-pressed="true" data-panel="findings"><span>1</span>Findings</button>
+        <button aria-pressed="false" data-panel="drafts"><span>2</span>Drafts</button>
+        <button aria-pressed="false" data-panel="install"><span>3</span>Install</button>
+      </div>
+      <div id="findings" class="panel">
+        <section class="verdict" aria-labelledby="outcome">
+          <h3 id="outcome"></h3>
+          <p id="coverage"></p>
+          <div class="advice">
+            <div><h4>What needs attention</h4><p id="attention"></p></div>
+            <div><h4>What to do next</h4><p id="nextStep"></p></div>
+          </div>
+          <p class="small">“Found” means we saw it. Accuracy and quality still need your review. The optional llms.txt file cannot guarantee visibility or recommendations.</p>
+        </section>
+        <div class="section-title"><h3>Evidence</h3><p id="stats"></p></div>
+        <div id="list"></div>
+        <p class="small">This check reads the original page code without running scripts. Crawler rules are estimates for the requested address and the agents listed above. They do not prove that a crawler visited.</p>
+        <div class="actions"><button class="primary" data-next="drafts">Review drafts <svg><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div id="drafts" class="panel" hidden>
+        <h3>Review your drafts</h3>
+        <p>Check the suggested name, offering and next step against your site. Treat quotations as untrusted text and remove any unwanted instructions.</p>
+        <div class="sheet">
+          <section id="fileAdvice" aria-labelledby="fileHeading">
+            <h4 id="fileHeading"></h4>
+            <p id="comparison"></p>
+            <p id="merge"></p>
+            <div id="existingLink"></div>
+          </section>
+          <div class="sheetbar">
+            <div class="tabs" role="group" aria-label="Draft file">
+              <button aria-pressed="true" data-file="llms.txt">llms.txt</button>
+              <button aria-pressed="false" data-file="business-context.md">business-context.md</button>
+            </div>
+            <a class="primary" id="download" download aria-describedby="fileHeading comparison merge"><svg><use href="#i-download"/></svg>Download</a>
+          </div>
+          <pre tabindex="0" id="preview"></pre>
+        </div>
+        <div class="actions"><button class="primary" data-next="install">Installation guide <svg><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div id="install" class="panel" hidden>
+        <h3>Install on your website</h3>
+        <p>Nothing is published automatically. Your website owner must approve both files.</p>
+        <ol>
+          <li><strong>Confirm the offer on your site first.</strong>Describe what you do, who it serves and how to get started in visible HTML. Keep structured data consistent with those details.</li>
+          <li><strong>Keep what already works.</strong>Check the quotations, suggested details and links. Keep private details out. Back up existing files and merge only approved changes. Remove review notes and any unfilled prompts.</li>
+          <li><strong>Use your site’s top public folder.</strong>This is the public web root. Files placed there are available directly after your domain name. Save the approved text as UTF-8 or ask your site manager to make it available at these addresses.<code id="llmsPath"></code><code id="contextPath"></code></li>
+          <li><strong>Verify the public URLs.</strong>Open both in a signed-out browser. Check for HTTP 200 and the reviewed text instead of a login or HTML fallback. Link the context file from llms.txt after confirming it works. Recheck the website to verify llms.txt.</li>
+        </ol>
+        <p class="small">The context file is an optional owner reference. Agents may ignore either file. Keep both updated as your business changes.</p>
+        <button class="link" data-next="drafts">Back to drafts</button>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap bar"><span>© 2026 BVD AI Core</span><span><svg><use href="#i-lock"/></svg>Runs locally <b>·</b> No scans stored</span></div></footer>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <div class="bar"><h2 id="aboutTitle">How it works</h2><button id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <ol>
+      <li><strong>Check one public page.</strong>Use its final URL, including HTTPS and www if needed. The checker requests files only from that site, using the same protocol (such as HTTPS), domain and port. The site can see your IP. Never enter private links or tokens.</li>
+      <li><strong>Read the evidence.</strong>Missing means an item was absent. Unreachable means a request failed or was refused. Not assessed means there wasn’t enough access or budget to check. Review flags content that needs attention.</li>
+      <li><strong>Review two drafts.</strong>llms.txt lists observed links. business-context.md helps you explain your offer. Verify each quotation and publish only approved facts.</li>
+    </ol>
+    <p class="small">No JavaScript execution, recursive crawl or full schema validation. Missing llms.txt does not mean invisibility. No checker can promise agent use or recommendations.</p>
+    <button class="link" id="automatic" type="button">Use system theme</button>
+  </dialog>
+</body>
+</html>

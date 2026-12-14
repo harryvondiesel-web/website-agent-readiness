@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<!-- Exact path geometry and paint values from canonical design-system-v1.2 section 4. Not a new logo. -->
+<path d="M32 4 56 18v28L32 60 8 46V18L32 4Z" fill="rgba(10,132,255,.07)" stroke="#188EFF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M32 18 44 25v14l-12 7-12-7V25l12-7Z" fill="rgba(34,211,238,.06)" stroke="rgba(34,211,238,.72)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 25 38 29v7l-6 4-6-4v-7l6-4Z" fill="rgba(24,142,255,.28)" stroke="#22D3EE" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
