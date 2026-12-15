@@ -6,13 +6,15 @@ A free, local, open-source website checker by **BVD AI Core**. Inspect one publi
 
 **Start with the page itself.** Tell visitors what you offer, who it serves and what to do next in ordinary, visible HTML. Compare that text with the description and named products or services in the report. Correct inconsistent claims at their source. The optional files can summarize those facts for readers that choose to use them.
 
-**Experimental release candidate · v0.1.0.** V1 is the first milestone. Report fields and draft formats may change.
+**Experimental pre-release · [v0.1.0](https://github.com/harryvondiesel-web/website-agent-readiness/releases/tag/v0.1.0).** V1 is the first milestone. Report fields and draft formats may change.
+
+[Open the hosted checker](https://checker.bvdaicore.com/). This protected preview requires Vercel sign-in and approved access. Local usage below requires no account. The hosted version includes deployment adaptations maintained separately from this local-tool release.
 
 [Verification and limitations](docs/VERIFICATION.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ## Fresh install and launch
 
-Use Go 1.26.1 or later, Git and a current browser. While the repository is private, cloning requires an authorized GitHub account. Run these commands in a terminal.
+Use Go 1.26.1 or later, Git and a current browser. Run these commands in a terminal.
 
 ```sh
 git clone https://github.com/harryvondiesel-web/website-agent-readiness.git

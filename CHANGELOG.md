@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 · Unreleased
+## v0.1.0 · 15 December 2026
 
 First experimental release of BVD Agent Readiness. V1 names this milestone. Report fields and draft formats may change.
 
