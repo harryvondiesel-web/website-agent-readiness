@@ -132,7 +132,7 @@ func drafts(p *page, source *url.URL, demo bool) map[string]string {
 		}
 		if p.description != "" {
 			description = escape.Replace(p.description)
-			fmt.Fprintf(&b, "- Page description: “%s”\n", description)
+			fmt.Fprintf(&b, "- Source page meta description: “%s”\n", description)
 		}
 		for _, item := range p.offerings {
 			fmt.Fprintf(&b, "- Structured data (JSON-LD, the page’s machine-readable labels): “%s”\n", escape.Replace(item))
@@ -181,7 +181,7 @@ func drafts(p *page, source *url.URL, demo bool) map[string]string {
 	var guide strings.Builder
 	fmt.Fprintf(&guide, "# %s\n\n", title)
 	if description != "" {
-		fmt.Fprintf(&guide, "> Page description: “%s”\n\n", description)
+		fmt.Fprintf(&guide, "> Source page meta description: “%s”\n\n", description)
 	}
 	fmt.Fprintf(&guide, "%s\n\n## Suggested summary for owner confirmation\n\n", warning)
 	if name != "" {

@@ -157,7 +157,7 @@ func inspectPage(r resource) (finding, finding, *page) {
 		f.Details = append(f.Details, "First heading · "+p.heading)
 	}
 	if p.description != "" {
-		f.Evidence = "Meta description · “" + p.description + "”"
+		f.Evidence = "Fetched page meta description · “" + p.description + "”"
 	} else {
 		f.State = review
 		f.Evidence = "No meta description found in the fetched HTML."
@@ -206,7 +206,7 @@ func inspectLLMs(r resource) finding {
 			f.State = review
 			f.Evidence = "The file is empty."
 		default:
-			f.Evidence = fmt.Sprintf("Received %d bytes of text. Contents and accuracy require owner review.", len(r.body))
+			f.Evidence = fmt.Sprintf("Existing website file · %d UTF-8 bytes. Contents and accuracy require owner review.", len(r.body))
 		}
 	}
 	if f.State == missing {

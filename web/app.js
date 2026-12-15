@@ -87,8 +87,8 @@ function showFileAdvice(data) {
       const {existingBytes, draftBytes, identical, existingLines, draftLines} = comparison;
       const format = n => n.toLocaleString('en-US');
       detail = (identical ? 'The files match byte for byte. ' : 'The files differ. ') +
-        'Existing file · ' + format(existingBytes) + ' bytes, ' + existingLines + ' nonempty lines. ' +
-        'llms.txt draft · ' + format(draftBytes) + ' bytes, ' + draftLines + ' nonempty lines.';
+        'Website’s existing llms.txt · ' + format(existingBytes) + ' UTF-8 bytes, ' + existingLines + ' nonempty lines. ' +
+        'Generated llms.txt draft · ' + format(draftBytes) + ' UTF-8 bytes, ' + draftLines + ' nonempty lines.';
     } else detail = 'Text comparison unavailable. Open the existing file and compare it with the draft line by line.';
     guidance = 'Length does not indicate quality. Back up the current file, compare claims and links, then merge only verified improvements. Do not overwrite it with this draft.';
     link.append(evidenceURL(file.source, 'Open existing llms.txt'));

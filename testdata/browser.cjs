@@ -123,6 +123,7 @@ const {textContrast, verifyTheme, focusRing} = require('./visual.cjs');
         await page.getByRole('heading', {name:'studio.example',exact:true}).waitFor();
         await provenance(false);
         const evidence = await page.locator('#list').innerText();
+        assert.match(evidence, /Fetched page meta description · “Handmade tableware & pottery classes\.”/);
         assert.doesNotMatch(await page.locator('#attention').innerText(),/No JSON-LD/);
         assert.match(await page.locator('#attention').innerText(),/crawler rules need/);
         assert.match(await page.locator('#nextStep').innerText(),/Check for an existing/);
@@ -163,6 +164,7 @@ const {textContrast, verifyTheme, focusRing} = require('./visual.cjs');
           assert.match(preview,/Fern Studio/);
           assert.match(preview,/Pottery classes/);
           assert.match(preview,/Handmade tableware & pottery classes\./);
+          assert.match(preview,/Source page meta description: “Handmade tableware & pottery classes\.”/);
           assert.match(preview,/Pistolets & stokbrood · Árvíztűrő tükörfúrógép/);
           assert.doesNotMatch(preview,/Pistolets &amp;|tableware &amp;/);
           assert.match(preview,/&lt;img src=x onerror=alert\(1\)&gt;/);
@@ -214,6 +216,26 @@ const {textContrast, verifyTheme, focusRing} = require('./visual.cjs');
         assert.doesNotMatch(demoEvidence,/studio\.example|No meta description|HTTP 503/);
         await click('Review drafts');
         await demoDownloads(width);
+        // Isolated display fixture for the existing-file branch. The report
+        // files stay unchanged, and the real demo is restored afterward.
+        const savedReport = await page.evaluate(() => structuredClone(report));
+        const existingText = '# Existing guide\nCafé 🏺\n';
+        await page.evaluate(({saved, existingBytes}) => {
+          const sample = structuredClone(saved);
+          sample.findings.find(f => f.kind === 'llms').state = 'Found';
+          sample.comparison = {
+            existingBytes, draftBytes: new TextEncoder().encode(sample.files['llms.txt']).length,
+            existingLines: 2, draftLines: 10, identical: false
+          };
+          showReport(sample);
+          showPanel('drafts');
+        }, {saved: savedReport, existingBytes: Buffer.byteLength(existingText, 'utf8')});
+        assert.equal(await page.locator('#comparison').textContent(),
+          'The files differ. Website’s existing llms.txt · ' + Buffer.byteLength(existingText, 'utf8') +
+          ' UTF-8 bytes, 2 nonempty lines. Generated llms.txt draft · ' +
+          Buffer.byteLength(savedReport.files['llms.txt'], 'utf8') + ' UTF-8 bytes, 10 nonempty lines.');
+        assert.match(await page.locator('#merge').textContent(), /Back up the current file.*Do not overwrite it with this draft/);
+        await page.evaluate(saved => showReport(saved), savedReport);
         await click('New check');
         await input.fill('http://studio.example/app');
         await click('Check website');
