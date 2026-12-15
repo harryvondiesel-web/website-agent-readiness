@@ -254,7 +254,7 @@ func (s *session) fetch(ctx context.Context, u *url.URL) resource {
 		if s.bytes >= maxTotal {
 			return fail(skipped, "4 MiB scan budget exhausted.")
 		}
-		if s.permitted != nil && target.Path != "/robots.txt" && !s.permitted(target) {
+		if s.permitted != nil && !s.permitted(target) {
 			return fail(skipped, "Disallowed for "+product+" by robots.txt.")
 		}
 		s.requests++

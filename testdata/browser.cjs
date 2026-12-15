@@ -214,6 +214,21 @@ const {textContrast, verifyTheme, focusRing} = require('./visual.cjs');
         assert.doesNotMatch(demoEvidence,/studio\.example|No meta description|HTTP 503/);
         await click('Review drafts');
         await demoDownloads(width);
+        await click('New check');
+        await input.fill('http://studio.example/app');
+        await click('Check website');
+        await page.locator('#findings').waitFor();
+        await provenance(false);
+        assert.match(await page.locator('#outcome').textContent(), /could not confirm/);
+        assert.match(await page.locator('#list').textContent(), /does not run JavaScript/);
+        assert.doesNotMatch(await page.locator('#findings').textContent(), /No JSON-LD found|No meta description|SEO settings/);
+        await click('Review drafts');
+        for (const name of ['llms.txt','business-context.md']) {
+          await click(name);
+          const preview = await page.locator('#preview').textContent();
+          assert.match(preview, /\[Owner/);
+          assert.doesNotMatch(preview, /Loading|Linden Cycle|DEMO FIXTURE/);
+        }
         assert.deepEqual(await page.context().cookies(),[]);
         assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)),['bvd.readiness.theme']);
         await page.locator('#help').click();

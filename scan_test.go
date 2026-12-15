@@ -67,6 +67,33 @@ func TestMissingUnreachableAndSkipped(t *testing.T) {
 	}
 }
 
+func TestScriptShellIsNotPageEvidence(t *testing.T) {
+	const shell = `<title>Loading</title><style>body{margin:0}</style>
+		<div id="app"> </div><template>Placeholder</template>
+		<noscript>Enable JavaScript</noscript><script src="/app.js"></script>`
+	r, paths := offline(t, replies{"/shop": response(200, "text/html", shell)})
+	p, j := find(t, r, "page"), find(t, r, "json")
+	if r.Demo || p.State != skipped || j.State != skipped || p.Advice != "" || j.Advice != "" ||
+		!strings.Contains(p.Evidence, "JavaScript") || slices.Contains(paths, "/app.js") {
+		t.Fatal(p, j, paths)
+	}
+	for _, file := range r.Files {
+		if !strings.Contains(file, "[Owner") || strings.Contains(file, "Loading") || strings.Contains(file, "DEMO FIXTURE") {
+			t.Error(file)
+		}
+	}
+	for extra, want := range map[string]string{
+		`<p>Static text</p>`: missing,
+		`<script type="application/ld+json">{"@type":"Service"}</script>`: present,
+		`<script type="application/ld+json">{bad}</script>`:               review,
+	} {
+		r, _ := offline(t, replies{"/shop": response(200, "text/html", shell+extra)})
+		if got := find(t, r, "json"); got.State != want {
+			t.Error(extra, got)
+		}
+	}
+}
+
 func TestMalformedAndFallbackResponses(t *testing.T) {
 	r, _ := offline(t, replies{
 		"/shop":        response(200, "text/html", `<script type="application/ld+json">null</script><script type="application/ld+json">{bad}</script><script type="application/ld+json">[]`),
@@ -161,6 +188,21 @@ Sitemap: https://shop.example/sitemap.xml`),
 	data, _ := json.Marshal(r)
 	if strings.Contains(string(data), "secret") || !strings.Contains(string(data), "sitemapindex") {
 		t.Error(string(data))
+	}
+}
+
+func TestRobotsQueryRespectsDisallow(t *testing.T) {
+	r, paths := offline(t, replies{
+		"/robots.txt": response(200, "text/plain", `User-agent: *
+Disallow: /robots.txt?
+Sitemap: https://shop.example/robots.txt?map`),
+	})
+	if !slices.Equal(paths, []string{"/robots.txt", "/shop", "/llms.txt", "/sitemap.xml"}) {
+		t.Fatal(paths)
+	}
+	m := r.Findings[3]
+	if m.Source != "https://shop.example/robots.txt?map" || m.State != skipped || !strings.Contains(m.Evidence, "Disallowed") {
+		t.Fatal(m)
 	}
 }
 

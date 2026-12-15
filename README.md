@@ -6,11 +6,13 @@ A free, local, open-source website checker by **BVD AI Core**. Inspect one publi
 
 **Start with the page itself.** Tell visitors what you offer, who it serves and what to do next in ordinary, visible HTML. Compare that text with the description and named products or services in the report. Correct inconsistent claims at their source. The optional files can summarize those facts for readers that choose to use them.
 
-[Verification and limitations](docs/VERIFICATION.md) · [Private repository preparation](docs/GITHUB-PRIVATE-PUBLISH.md) · [MIT license](LICENSE)
+**Experimental release candidate · v0.1.0.** V1 is the first milestone. Report fields and draft formats may change.
+
+[Verification and limitations](docs/VERIFICATION.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ## Fresh install and launch
 
-Use Go 1.26.1 or later and a current browser. Git is needed to clone the private repository; your GitHub account must have access. From a terminal:
+Use Go 1.26.1 or later, Git and a current browser. While the repository is private, cloning requires an authorized GitHub account. Run these commands in a terminal.
 
 ```sh
 git clone https://github.com/harryvondiesel-web/website-agent-readiness.git
@@ -26,7 +28,7 @@ The first installation downloads the pinned Go module. No Node installation or f
 
 Report provenance follows the server's selected response source, including failures; a failed live scan does not silently become a demo. `llms.txt` is optional, and this checker does not guarantee AI visibility, indexing, citations or recommendations.
 
-Post-fix Cleirbaut verification reused a captured live response with the updated UI and isolated demo. The originally reported visibly incorrect demo banner was not reproduced: the confirmed defect was hidden fictional text available to DOM extraction. No fresh post-fix public fetch was counted as verified. See the [verification summary](docs/VERIFICATION.md).
+The checker reads the HTML a server sends. It cannot run the scanned site's JavaScript. If the result differs from what you see in a browser, compare **View Page Source** with the rendered page. A response containing scripts but no readable body text or JSON-LD gets **Not assessed** for both the page and JSON-LD. Its drafts contain placeholders. Pages with some static text can still omit important details until scripts run.
 
 ## Use the checker
 

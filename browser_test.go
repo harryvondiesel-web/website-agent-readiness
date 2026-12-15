@@ -45,6 +45,9 @@ func TestBrowser(t *testing.T) {
 				status := 200
 				mime := "text/plain"
 				switch req.URL.Path {
+				case "/app":
+					mime = "text/html"
+					body = `<title>Loading</title><div id="app"></div><script src="/app.js"></script>`
 				case "/nl":
 					mime = "text/html"
 					body = dutchShop

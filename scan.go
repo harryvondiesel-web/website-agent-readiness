@@ -140,6 +140,13 @@ func inspectPage(r resource) (finding, finding, *page) {
 		j.Evidence = "JSON-LD requires a readable HTML page."
 		return f, j, nil
 	}
+	if p.scriptShell {
+		f.State = skipped
+		f.Evidence = "The HTML contains scripts but no readable body text. This checker does not run JavaScript. Compare the page source with the rendered page in your browser."
+		j.State = skipped
+		j.Evidence = "The page may load content through JavaScript. Rendered markup was not assessed."
+		return f, j, nil
+	}
 	if p.title != "" {
 		f.Details = append(f.Details, "Title · "+p.title)
 	} else {

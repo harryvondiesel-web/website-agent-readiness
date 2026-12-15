@@ -48,6 +48,7 @@ type page struct {
 	types, offerings            []string
 	blocks, truncated           int
 	bad                         []string
+	scriptShell                 bool
 }
 
 func uniqueAdd(list *[]string, s string) {
@@ -144,6 +145,7 @@ func parsePage(r resource) (page, error) {
 	var anchor *link
 	var base string
 	var inTitle, inH1, inLD, haveBase, gotHTML, ignoreText bool
+	var hasScript, hasText bool
 	var script []byte
 	templates := 0
 	for {
@@ -169,8 +171,12 @@ func parsePage(r resource) (page, error) {
 			if ignoreText {
 				continue
 			}
-			if inTitle || inH1 || anchor != nil {
-				text := string(z.Text())
+			if !hasText || inTitle || inH1 || anchor != nil {
+				raw := z.Text()
+				if !inTitle && len(bytes.TrimSpace(raw)) > 0 {
+					hasText = true
+				}
+				text := string(raw)
 				if inTitle && len(p.title) < 1024 {
 					p.title += text
 				}
@@ -245,6 +251,7 @@ func parsePage(r resource) (page, error) {
 		case "style", "noscript", "iframe":
 			ignoreText = true
 		case "script":
+			hasScript = true
 			ignoreText = true
 			inLD = media(attr(t, "type")) == "application/ld+json"
 		}
@@ -252,6 +259,9 @@ func parsePage(r resource) (page, error) {
 	if !gotHTML {
 		return page{}, errors.New("No HTML elements found in the response.")
 	}
+	// A title alone can be a loading placeholder. Keep any actual JSON-LD
+	// evidence, including syntax errors, even on a text-free page.
+	p.scriptShell = hasScript && !hasText && p.blocks == 0
 	p.title = short(p.title, 160)
 	p.description = short(p.description, 320)
 	p.heading = short(p.heading, 160)
